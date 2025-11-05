@@ -11,6 +11,11 @@ export default function CreatePage() {
   const handleSubmit = async (event) => {
     event.preventDefault();
     const formData = new FormData(formRef.current);
+    const customerID = formData.get("customer_id");
+    if (!customerID) {
+      alert("Customer ID is required");
+      return;
+    }
     await createCustomer(formData);
     router.push(`./create/confirm?customer_id=${formData.get("customer_id")}`);
   };
